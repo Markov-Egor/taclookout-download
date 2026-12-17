@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dual Vision</title>
+<meta name="description" content="Download Dual Vision for Android: view two USB cameras on your phone.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #101820; color: #fff; font: 17px/1.5 system-ui, sans-serif; }
+  main { max-width: 34rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  img { width: 88px; height: 88px; display: block; }
+  h1 { margin: 1rem 0 .25rem; font-size: 2.25rem; line-height: 1.1; }
+  p { margin: 0 0 1rem; color: #c7d0d8; }
+  .download { display: block; margin: 1.5rem 0 .75rem; padding: 1rem; border-radius: 12px; background: #5fd4df;
+    color: #00272b; font-weight: 700; font-size: 1.2rem; text-align: center; text-decoration: none; }
+  .download:hover { background: #86e3eb; }
+  .download:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  #version { font-size: .95rem; }
+  #notes { white-space: pre-line; }
+  section { margin-top: 2.5rem; border-top: 1px solid #33424f; padding-top: 1.25rem; }
+  h2 { font-size: 1.15rem; margin: 0 0 .5rem; }
+  ol { margin: 0; padding-inline-start: 1.4rem; color: #c7d0d8; }
+  li { margin-bottom: .4rem; }
+  code { font-size: .75rem; overflow-wrap: anywhere; color: #c7d0d8; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icon.svg" alt="">
+  <h1>Dual Vision</h1>
+  <p>View two USB cameras on one Android phone. This is an early test version: it checks whether the cameras work.</p>
+  <a class="download" id="download">Download for Android · הורדה</a>
+  <p id="version" aria-live="polite"></p>
+  <p id="notes"></p>
+
+  <section>
+    <h2>How to install</h2>
+    <ol>
+      <li>Press the button on the phone and open the downloaded file.</li>
+      <li>If Android asks, allow your browser to install apps, then go back and press Install.</li>
+      <li>A newer version installs over the old one.</li>
+    </ol>
+  </section>
+  <section lang="he" dir="rtl">
+    <h2>איך מתקינים</h2>
+    <ol>
+      <li>לוחצים על הכפתור בטלפון ופותחים את הקובץ שירד.</li>
+      <li>אם אנדרואיד שואל, מאשרים לדפדפן להתקין אפליקציות, חוזרים ולוחצים על התקנה.</li>
+      <li>גרסה חדשה מותקנת מעל הישנה.</li>
+    </ol>
+  </section>
+  <section id="check" hidden>
+    <h2>SHA-256</h2>
+    <code id="sha256"></code>
+  </section>
+</main>
+<script>
+  // version.json is written by the release build, next to this page.
+  const byId = (id) => document.getElementById(id);
+  fetch('version.json', { cache: 'no-store' })
+    .then((answer) => { if (!answer.ok) throw new Error(answer.status); return answer.json(); })
+    .then((app) => {
+      byId('download').href = app.url;
+      byId('version').textContent = `Version ${app.version} (${app.build}), ${app.date}. Needs Android 8 or newer.`;
+      byId('notes').textContent = app.notes;
+      byId('sha256').textContent = app.sha256;
+      byId('check').hidden = false;
+    })
+    .catch(() => {
+      byId('version').textContent = 'The download is not available right now. Try again in a few minutes.';
+    });
+</script>
+</body>
+</html>
